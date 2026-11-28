@@ -1,0 +1,3 @@
+/Users/cali/Desktop/HSLU/INTRO C/c-project-billing-system/build/CMakeFiles/billing.dir
+/Users/cali/Desktop/HSLU/INTRO C/c-project-billing-system/build/CMakeFiles/edit_cache.dir
+/Users/cali/Desktop/HSLU/INTRO C/c-project-billing-system/build/CMakeFiles/rebuild_cache.dir

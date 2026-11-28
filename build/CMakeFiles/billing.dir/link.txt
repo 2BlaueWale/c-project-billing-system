@@ -1,0 +1,1 @@
+/usr/bin/cc -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/billing.dir/src/main.c.o CMakeFiles/billing.dir/src/customer.c.o CMakeFiles/billing.dir/src/billing.c.o CMakeFiles/billing.dir/src/file_io.c.o -o billing
