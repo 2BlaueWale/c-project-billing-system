@@ -4,7 +4,7 @@ A modular command-line application written in C to manage telecom customers, cal
 
 This project was developed as part of a university C programming course, focusing on clean architecture, dynamic memory management, and cross-platform compatibility.
 
-## ✨ Features
+## Features
 
 *   **Customer Management (CRUD):** Add, view, edit, and delete customers.
 *   **Dynamic Memory Allocation:** Uses `malloc` and `realloc` to handle an arbitrary number of customers without fixed array limits.
@@ -14,7 +14,7 @@ This project was developed as part of a university C programming course, focusin
 *   **Data Persistence:** Saves all customer data securely to a binary file (`customers.dat`) and loads it upon startup, ensuring data is not lost when the program closes.
 *   **Modular Design:** Clean separation of concerns using multiple `.c` and `.h` files.
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 c-project-billing-system/
@@ -31,7 +31,7 @@ c-project-billing-system/
     ├── customer.c          # Customer CRUD operations
     └── file_io.c           # File read/write operations
 ```
-## 🛠️ Prerequisites
+## Prerequisites
 
 To build and run this project, you need:
 ```
@@ -41,7 +41,7 @@ To build and run this project, you need:
 
     Optional: An IDE like VS Code or Zed.
 ```
-🚀 How to Build and Run
+## How to Build and Run
 
 This project uses CMake, making it easy to build on both macOS/Linux and Windows.
 On macOS / Linux
@@ -63,6 +63,6 @@ make
 ./billing
 ```
 
-💾 Data Storage
+## Data Storage
 
 Upon exiting the program, all data is saved automatically to customers.dat in the build directory. If you wish to reset the system and start with an empty database, simply delete this file.
