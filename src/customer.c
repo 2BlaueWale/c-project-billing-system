@@ -50,3 +50,89 @@ void customer_view_all(const Customer *list, int count) {
                list[i].id, list[i].name, list[i].phone, list[i].usage_minutes, list[i].bill_amount);
     }
 }
+
+int customer_find_index(const Customer *list, int count, int id) {
+    for (int i = 0; i < count; i++) {
+        if (list[i].id == id) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void customer_edit(Customer *list, int count) {
+    if (count == 0) {
+        printf("\nNo customers to edit.\n");
+        return;
+    }
+
+    int id;
+    printf("\nEnter Customer ID to edit: ");
+    scanf("%d", &id);
+    while (getchar() != '\n');
+
+    int index = customer_find_index(list, count, id);
+    if (index == -1) {
+        printf("Customer with ID %d not found.\n", id);
+        return;
+    }
+
+    Customer *c = &list[index];
+    printf("\nEditing Customer: %s\n", c->name);
+
+    printf("New Name (leave empty to keep '%s'): ", c->name);
+    char buffer[50];
+    fgets(buffer, sizeof(buffer), stdin);
+    buffer[strcspn(buffer, "\n")] = 0;
+    if (strlen(buffer) > 0) {
+        strcpy(c->name, buffer);
+    }
+
+    printf("New Usage (Minutes) (enter -1 to keep %.2f): ", c->usage_minutes);
+    float new_usage;
+    scanf("%f", &new_usage);
+    while (getchar() != '\n');
+
+    if (new_usage >= 0) {
+        c->usage_minutes = new_usage;
+        billing_update_customer(c);
+    }
+
+    printf("Customer updated successfully.\n");
+}
+
+void customer_delete(Customer **list, int *count) {
+    if (*count == 0) {
+        printf("\nNo customers to delete.\n");
+        return;
+    }
+
+    int id;
+    printf("\nEnter Customer ID to delete: ");
+    scanf("%d", &id);
+    while (getchar() != '\n');
+
+    int index = customer_find_index(*list, *count, id);
+    if (index == -1) {
+        printf("Customer with ID %d not found.\n", id);
+        return;
+    }
+
+    for (int i = index; i < *count - 1; i++) {
+        (*list)[i] = (*list)[i + 1];
+    }
+
+    (*count)--;
+
+    if (*count > 0) {
+        Customer *new_list = realloc(*list, (*count) * sizeof(Customer));
+        if (new_list != NULL) {
+            *list = new_list;
+        }
+    } else {
+        free(*list);
+        *list = NULL;
+    }
+
+    printf("Customer deleted successfully.\n");
+}

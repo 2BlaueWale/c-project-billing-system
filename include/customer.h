@@ -13,4 +13,10 @@ typedef struct {
 void customer_add(Customer **list, int *count);
 void customer_view_all(const Customer *list, int count);
 
+int customer_find_index(const Customer *list, int count, int id);
+
+void customer_edit(Customer *list, int count);
+
+void customer_delete(Customer **list, int *count);
+
 #endif

@@ -7,6 +7,8 @@ void display_menu() {
     printf("\n--- Telecom Billing System ---\n");
     printf("1. Add Customer\n");
     printf("2. View All Customers\n");
+    printf("3. Edit Customer\n");
+    printf("4. Delete Customer\n");
     printf("0. Exit & Save\n");
     printf("Your choice: ");
 }
@@ -17,7 +19,6 @@ int main() {
     int choice;
 
     const char *filename = "customers.dat";
-
     customer_count = load_customers(filename, &customers);
 
     while (1) {
@@ -32,10 +33,14 @@ int main() {
             case 2:
                 customer_view_all(customers, customer_count);
                 break;
+            case 3:
+                customer_edit(customers, customer_count);
+                break;
+            case 4:
+                customer_delete(&customers, &customer_count);
+                break;
             case 0:
-                printf("Program exited.\n");
                 save_customers(filename, customers, customer_count);
-                printf("Program exited.\n");
                 free(customers);
                 return 0;
             default:
