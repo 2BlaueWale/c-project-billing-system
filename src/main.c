@@ -9,6 +9,8 @@ void display_menu() {
     printf("2. View All Customers\n");
     printf("3. Edit Customer\n");
     printf("4. Delete Customer\n");
+    printf("5. Search Customer by Name\n");
+    printf("6. Pay Bill\n");
     printf("0. Exit & Save\n");
     printf("Your choice: ");
 }
@@ -38,6 +40,12 @@ int main() {
                 break;
             case 4:
                 customer_delete(&customers, &customer_count);
+                break;
+            case 5:
+                customer_search(customers, customer_count);
+                break;
+            case 6:
+                customer_pay_bill(customers, customer_count);
                 break;
             case 0:
                 save_customers(filename, customers, customer_count);

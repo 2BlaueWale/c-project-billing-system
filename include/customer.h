@@ -19,4 +19,8 @@ void customer_edit(Customer *list, int count);
 
 void customer_delete(Customer **list, int *count);
 
+void customer_search(const Customer *list, int count);
+
+void customer_pay_bill(Customer *list, int count);
+
 #endif
